@@ -1,18 +1,19 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import React from "react";
+import { createRoot } from 'react-dom/client'
+import { setRenderCalback } from "./componentes/globalState";
+import { StrictMode } from 'react'
+import { App } from './componentes/App';
+ import  './componentes/index.css'
+let root = createRoot(document.getElementById('root'))
+function renderApp(){
+    
+    root.render(
+        <StrictMode>
+          <App/>
+        </StrictMode>,
+      )
+}
+ setRenderCalback(renderApp)
+ renderApp()
 
-//Bootstrap
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap"
 
-// index.css'
-import '../styles/index.css'
-
-// components
-import Home from './components/Home';
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
-)
